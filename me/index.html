@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<title>김진수 · 롯데케미칼 첨단소재사업</title>
+<meta name="description" content="김진수 프로/리더, 롯데케미칼 첨단소재사업 구매1팀 디지털 명함. 연락처 저장과 명함 이미지 다운로드.">
+<style>
+  :root{
+    --onyx:#0d0d0f;
+    --titanium:#18181c;
+    --titanium-2:#22222a;
+    --gold:#d4af37;
+    --gold-soft:#e8cd7a;
+    --ink:#f4f2ee;
+    --muted:#a29d92;
+    --line:rgba(212,175,55,.28);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1c1c22 0%, transparent 60%),
+      var(--onyx);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    min-height:100vh;
+    padding:0 0 calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:clamp(20px,4vw,52px) clamp(16px,4vw,40px);
+  }
+  /* ── 상단 레터헤드 ── */
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    margin:0 0 clamp(18px,3vw,30px);
+  }
+  .eyebrow .rule{width:34px;height:1px;background:var(--gold);opacity:.85;flex:none}
+  .eyebrow span{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold-soft);white-space:nowrap;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:clamp(22px,3.4vw,44px);
+    align-items:start;
+  }
+  @media (min-width:860px){
+    .grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px}
+  }
+  /* ── 명함 이미지 ── */
+  .card-frame{
+    position:relative;
+    background:var(--titanium);
+    border:1px solid rgba(212,175,55,.34);
+    border-radius:14px;
+    padding:10px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.03) inset;
+  }
+  .card-frame::after{
+    content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    background:linear-gradient(135deg,rgba(212,175,55,.14),transparent 42%);
+  }
+  .card-frame img{
+    display:block;width:100%;height:auto;border-radius:7px;background:#fff;
+  }
+  .card-meta{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:12px;padding:0 2px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  .card-meta b{color:var(--gold-soft);font-weight:400}
+  /* ── 인적사항 ── */
+  .name{
+    margin:0;
+    font-size:clamp(30px,6.2vw,42px);
+    font-weight:700;
+    letter-spacing:.14em;
+    line-height:1.15;
+  }
+  .title{
+    margin:10px 0 0;
+    font-size:clamp(14px,2.6vw,16px);
+    color:var(--gold-soft);
+    letter-spacing:.06em;
+  }
+  .company{
+    margin:6px 0 0;
+    font-size:clamp(13px,2.4vw,15px);
+    color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .divider{
+    height:1px;border:0;margin:clamp(18px,3vw,26px) 0;
+    background:linear-gradient(90deg,var(--line),rgba(212,175,55,.04) 70%,transparent);
+  }
+  /* ── 버튼 ── */
+  .actions{display:grid;gap:10px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;min-height:56px;padding:14px 18px;
+    border-radius:10px;border:1px solid transparent;
+    font-size:15.5px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;cursor:pointer;
+    font-family:inherit;
+    transition:transform .14s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-gold{
+    background:linear-gradient(180deg,#e3c467,#c8a233);
+    color:#16150f;
+    box-shadow:0 10px 26px -14px rgba(212,175,55,.85);
+  }
+  .btn-gold:hover{background:linear-gradient(180deg,#eed488,#d0aa3c)}
+  .btn-ghost{
+    background:var(--titanium);
+    color:var(--ink);
+    border-color:rgba(212,175,55,.34);
+  }
+  .btn-ghost:hover{background:var(--titanium-2);border-color:rgba(212,175,55,.6)}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hint{
+    margin:2px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;
+  }
+  .hint a{color:var(--gold-soft);text-underline-offset:2px}
+  /* ── 바로가기 ── */
+  .sec-label{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 10px;
+  }
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .quick a,.quick button{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;border-radius:10px;
+    background:rgba(255,255,255,.028);
+    border:1px solid rgba(255,255,255,.07);
+    color:var(--ink);text-decoration:none;font-size:13.5px;
+    font-family:inherit;cursor:pointer;text-align:left;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .quick a:hover,.quick button:hover{background:rgba(212,175,55,.08);border-color:rgba(212,175,55,.34)}
+  .quick .ico{
+    width:26px;height:26px;flex:none;border-radius:7px;
+    display:grid;place-items:center;
+    background:rgba(212,175,55,.12);color:var(--gold-soft);
+  }
+  .quick .ico svg{width:14px;height:14px}
+  .quick .txt{display:grid;line-height:1.25;min-width:0}
+  .quick .txt small{color:var(--muted);font-size:11px}
+  .quick .txt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  footer{
+    margin-top:clamp(30px,5vw,52px);
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.07);
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6f6a62;
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  footer .tag{color:var(--gold-soft);opacity:.8}
+  /* ── 토스트 ── */
+  #toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);
+    background:#26261c;color:var(--gold-soft);
+    border:1px solid rgba(212,175,55,.5);
+    padding:11px 20px;border-radius:999px;
+    font-size:13px;letter-spacing:.02em;
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+    z-index:50;white-space:nowrap;
+    box-shadow:0 14px 34px -18px #000;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow"><i class="rule"></i><span>The Executive Card</span></div>
+
+  <div class="grid">
+
+    <!-- 명함 앞면 -->
+    <div>
+      <div class="card-frame">
+        <img src="card.jpg" alt="김진수 명함 앞면 — 롯데케미칼 첨단소재사업 구매1팀" width="2048" height="1146">
+      </div>
+      <div class="card-meta">
+        <span>Lotte Chemical · Advanced Materials</span>
+        <b>Business Card</b>
+      </div>
+    </div>
+
+    <!-- 정보 + 액션 -->
+    <div>
+      <h1 class="name">김 진 수</h1>
+      <p class="title">프로/리더 · 구매1팀</p>
+      <p class="company">롯데케미칼 첨단소재사업</p>
+
+      <hr class="divider">
+
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="saveVcf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          연락처에 저장하기
+        </button>
+        <p class="hint" id="vcfHint" hidden>저장이 시작되지 않으면 <a href="#" id="vcfOpen">여기를 눌러 파일 열기</a></p>
+
+        <div class="btn-row">
+          <a class="btn btn-ghost" id="saveImg" href="card.jpg" download="김진수_명함_롯데케미칼.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            명함 이미지 저장
+          </a>
+          <button type="button" class="btn btn-ghost" id="shareBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M12 16V3"/><path d="M8 7l4-4 4 4"/></svg>
+            공유하기
+          </button>
+          <a class="btn btn-ghost" id="copyLink" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            명함 링크 복사
+          </a>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <p class="sec-label">바로 연결</p>
+      <div class="quick">
+        <a href="tel:+821034353354">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span class="txt"><small>휴대폰</small><span>010-3435-3354</span></span>
+        </a>
+        <a href="tel:+82315963340">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+          <span class="txt"><small>사무실</small><span>031-596-3340</span></span>
+        </a>
+        <a href="mailto:js43.kim@lotte.net?subject=%5B%EB%AA%85%ED%95%A8%5D%20%EB%AC%B8%EC%9D%98">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg></span>
+          <span class="txt"><small>이메일</small><span>js43.kim@lotte.net</span></span>
+        </a>
+        <button type="button" id="copyAddr">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span class="txt"><small>주소 복사</small><span>의왕시 고산로 56</span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>www.lottechem.com</span>
+    <span class="tag">Lifetime Value Creator</span>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var VCARD_LINES = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:김진수",
+    "N:김;진수;;;",
+    "ORG:롯데케미칼 첨단소재사업;구매1팀",
+    "TITLE:프로/리더",
+    "TEL;TYPE=CELL:010-3435-3354",
+    "TEL;TYPE=WORK:031-596-3340",
+    "EMAIL;TYPE=WORK:js43.kim@lotte.net",
+    "ADR;TYPE=WORK:;;고산로 56;의왕시;경기도;16073;대한민국",
+    "URL:https://www.lottechem.com",
+    "END:VCARD",
+    ""
+  ];
+  var VCARD = VCARD_LINES.join("\r\n");
+  var VCARD_NAME = "김진수_롯데케미칼.vcf";
+  var ADDRESS = "16073 경기도 의왕시 고산로 56";
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2400);
+  }
+
+  function vcfUrl(){
+    return URL.createObjectURL(new Blob([VCARD], {type:"text/vcard;charset=utf-8"}));
+  }
+
+  // 연락처(.vcf) 저장
+  var hint = document.getElementById("vcfHint");
+  document.getElementById("saveVcf").addEventListener("click", function(){
+    try{
+      var url = vcfUrl();
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = VCARD_NAME;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+      hint.hidden = false;
+      toast("연락처 파일을 내려받는 중입니다");
+    }catch(e){
+      hint.hidden = false;
+      toast("아래 '파일 열기'를 눌러 주세요");
+    }
+  });
+
+  // .vcf 를 브라우저에서 바로 열기(다운로드가 막힌 환경용)
+  document.getElementById("vcfOpen").addEventListener("click", function(ev){
+    ev.preventDefault();
+    var url = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
+    window.location.href = url;
+  });
+
+  // 명함 이미지 공유(모바일)
+  var shareBtn = document.getElementById("shareBtn");
+  var shareFile = null;
+  if (navigator.canShare && window.File){
+    fetch("card.jpg").then(function(r){ return r.blob(); }).then(function(b){
+      shareFile = new File([b], "김진수_명함_롯데케미칼.jpg", {type:"image/jpeg"});
+      if (navigator.canShare({files:[shareFile]})) shareBtn.hidden = false;
+    }).catch(function(){});
+  }
+  shareBtn.addEventListener("click", function(){
+    if (!shareFile) return;
+    navigator.share({files:[shareFile], title:"김진수 명함", text:"롯데케미칼 첨단소재사업 구매1팀 김진수"}).catch(function(){});
+  });
+
+  // 명함 링크 복사
+  function copyText(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+  function legacyCopy(text){
+    var t = document.createElement("textarea");
+    t.value = text;
+    t.setAttribute("readonly","");
+    t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t);
+    t.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    t.remove();
+  }
+  document.getElementById("copyLink").addEventListener("click", function(ev){
+    ev.preventDefault();
+    copyText("https://jskimlam.github.io/business-cards/me/", function(){ toast("명함 링크를 복사했습니다"); });
+  });
+  document.getElementById("copyAddr").addEventListener("click", function(){
+    copyText(ADDRESS, function(){ toast("주소를 복사했습니다"); });
+  });
+})();
+</script>
+</body>
+</html>
