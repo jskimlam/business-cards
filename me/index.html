@@ -132,6 +132,36 @@
     margin:2px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;
   }
   .hint a{color:var(--gold-soft);text-underline-offset:2px}
+  /* ── 연락처 저장 안내 ── */
+  .save-guide{
+    margin:2px 0 0;padding:12px 14px 13px;
+    border-radius:10px;text-align:left;
+    background:rgba(212,175,55,.07);
+    border:1px solid rgba(212,175,55,.22);
+    border-left:3px solid rgba(212,175,55,.72);
+    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .save-guide p{margin:0}
+  .save-guide .sg-lead{
+    font-size:12.5px;font-weight:700;color:var(--gold-soft);
+    letter-spacing:.01em;margin:0 0 5px;line-height:1.45;
+  }
+  .save-guide .sg-body{
+    font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all;
+  }
+  .save-guide b{color:var(--ink);font-weight:600}
+  .save-guide .sg-file{
+    color:var(--gold-soft);font-weight:600;
+    background:rgba(212,175,55,.12);
+    padding:1px 5px;border-radius:4px;
+    font-size:11.5px;white-space:nowrap;
+  }
+  .save-guide .sg-ios{margin-top:6px;font-size:11.5px;color:#8b867c;line-height:1.5}
+  .save-guide.is-hot{
+    background:rgba(212,175,55,.16);
+    border-color:rgba(212,175,55,.85);
+    box-shadow:0 0 0 3px rgba(212,175,55,.16),0 10px 26px -20px rgba(212,175,55,.9);
+  }
   /* ── 바로가기 ── */
   .sec-label{
     font-family:Georgia,"Times New Roman",serif;
@@ -173,10 +203,12 @@
     transform:translate(-50%,16px);
     background:#26261c;color:var(--gold-soft);
     border:1px solid rgba(212,175,55,.5);
-    padding:11px 20px;border-radius:999px;
-    font-size:13px;letter-spacing:.02em;
+    padding:12px 18px;border-radius:16px;
+    font-size:13px;line-height:1.55;letter-spacing:.02em;text-align:center;
     opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
-    z-index:50;white-space:nowrap;
+    z-index:50;
+    width:max-content;max-width:min(calc(100vw - 32px),420px);
+    white-space:normal;word-break:keep-all;
     box-shadow:0 14px 34px -18px #000;
   }
   #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -217,6 +249,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
           연락처에 저장하기
         </button>
+        <div class="save-guide" id="saveGuide">
+          <p class="sg-lead">📥 다운로드된 파일을 눌러 '연락처'로 여세요</p>
+          <p class="sg-body">파일이 다운로드되면 <b>알림</b>이나 <b>다운로드함</b>에서 <span class="sg-file">김진수_롯데케미칼.vcf</span>를 눌러 <b>'연락처'</b> 앱으로 여세요.</p>
+          <p class="sg-ios">아이폰은 <b>파일</b> 앱 → 다운로드 폴더에서 같은 파일을 눌러 주세요.</p>
+        </div>
         <p class="hint" id="vcfHint" hidden>저장이 시작되지 않으면 <a href="#" id="vcfOpen">여기를 눌러 파일 열기</a></p>
 
         <a class="btn btn-ghost" id="saveImg" href="card.jpg" download="김진수_명함_롯데케미칼.jpg">
@@ -293,11 +330,21 @@
 
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, ms){
     toastEl.textContent = msg;
     toastEl.classList.add("on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2400);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, ms || 2400);
+  }
+
+  // 연락처 안내 박스 강조
+  var guideEl = document.getElementById("saveGuide");
+  var guideTimer = null;
+  function flashGuide(){
+    if (!guideEl) return;
+    guideEl.classList.add("is-hot");
+    clearTimeout(guideTimer);
+    guideTimer = setTimeout(function(){ guideEl.classList.remove("is-hot"); }, 6000);
   }
 
   function vcfUrl(){
@@ -318,10 +365,12 @@
       a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
       hint.hidden = false;
-      toast("연락처 파일을 내려받는 중입니다");
+      flashGuide();
+      toast(VCARD_NAME + " 다운로드 완료 — 알림·다운로드함에서 눌러 '연락처'로 여세요", 6000);
     }catch(e){
       hint.hidden = false;
-      toast("아래 '파일 열기'를 눌러 주세요");
+      flashGuide();
+      toast("다운로드된 " + VCARD_NAME + " 파일을 눌러 '연락처'로 열어 주세요", 6000);
     }
   });
 
