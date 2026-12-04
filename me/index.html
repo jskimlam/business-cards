@@ -360,7 +360,7 @@
     a.remove();
   }
 
-  // 원클릭 동시 저장: 연락처(.vcf) → 짧은 간격 후 명함 이미지(.jpg)
+  // 원클릭 동시 저장: 연락처(.vcf) → 바로 이어서 명함 이미지(.jpg)
   var hint = document.getElementById("vcfHint");
   var SAVE_ALL_MSG = "연락처(.vcf)와 명함 이미지가 함께 저장됩니다. 다운로드함에서 .vcf를 눌러 '연락처'로 여세요.";
   document.getElementById("saveVcf").addEventListener("click", function(){
@@ -374,18 +374,12 @@
       a.click();
       a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-      hint.hidden = false;
-      flashGuide();
-      toast(SAVE_ALL_MSG, 6000);
-    }catch(e){
-      hint.hidden = false;
-      flashGuide();
-      toast(SAVE_ALL_MSG, 6000);
-    }
-    // 연락처가 먼저 저장되도록 살짝 뜸을 둔 뒤 이미지 다운로드
-    setTimeout(function(){
-      try{ downloadImage(); }catch(e){}
-    }, 350);
+    }catch(e){}
+    // 같은 클릭 안에서 이어 받기 — 브라우저가 두 파일을 한 번의 동작으로 처리하도록
+    try{ downloadImage(); }catch(e){}
+    hint.hidden = false;
+    flashGuide();
+    toast(SAVE_ALL_MSG, 6000);
   });
 
   // .vcf 를 브라우저에서 바로 열기(다운로드가 막힌 환경용)
