@@ -121,30 +121,16 @@
     box-shadow:0 10px 26px -14px rgba(212,175,55,.85);
   }
   .btn-gold:hover{background:linear-gradient(180deg,#eed488,#d0aa3c)}
-  .btn-ghost{
-    background:var(--titanium);
-    color:var(--ink);
-    border-color:rgba(212,175,55,.34);
-  }
-  .btn-ghost:hover{background:var(--titanium-2);border-color:rgba(212,175,55,.6)}
-  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   /* ── 원클릭 동시 저장(연락처 + 명함 이미지) ── */
-  .btn-save-all{padding:12px 16px;gap:11px}
-  .btn-save-all .bs-txt{display:grid;line-height:1.32;text-align:left}
-  .btn-save-all .bs-main{font-size:15px;font-weight:700;letter-spacing:.01em}
+  .btn-save-all{padding:13px 16px;gap:11px}
+  .btn-save-all .bs-txt{display:grid;line-height:1.3;text-align:left}
+  .btn-save-all .bs-main{font-size:15.5px;font-weight:700;letter-spacing:.01em}
   .btn-save-all .bs-sub{font-size:11px;font-weight:500;opacity:.72;letter-spacing:.01em}
-  .btn-mini{
-    width:auto;min-height:0;justify-self:center;
-    padding:7px 12px;font-size:12px;font-weight:500;
-    background:transparent;border-color:rgba(255,255,255,.10);
-    color:var(--muted);
-  }
-  .btn-mini svg{width:13px;height:13px}
-  .btn-mini:hover{background:rgba(255,255,255,.04);border-color:rgba(212,175,55,.34);color:var(--ink)}
   .hint{
-    margin:2px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;
+    margin:0;font-size:11px;color:#6f6a62;text-align:left;line-height:1.5;
   }
-  .hint a{color:var(--gold-soft);text-underline-offset:2px}
+  .hint a{color:#8b867c;text-underline-offset:2px}
+  .hint a:hover{color:var(--gold-soft)}
   /* ── 연락처 저장 안내 ── */
   .save-guide{
     margin:2px 0 0;padding:12px 14px 13px;
@@ -155,12 +141,8 @@
     transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
   }
   .save-guide p{margin:0}
-  .save-guide .sg-lead{
-    font-size:12.5px;font-weight:700;color:var(--gold-soft);
-    letter-spacing:.01em;margin:0 0 5px;line-height:1.45;
-  }
   .save-guide .sg-body{
-    font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all;
+    font-size:13px;color:#c3beb2;line-height:1.6;word-break:keep-all;
   }
   .save-guide b{color:var(--ink);font-weight:600}
   .save-guide .sg-file{
@@ -169,8 +151,8 @@
     padding:1px 5px;border-radius:4px;
     font-size:11.5px;white-space:nowrap;
   }
-  .save-guide .sg-ios{margin-top:6px;font-size:11.5px;color:#8b867c;line-height:1.5}
-  .save-guide .sg-photo{margin-top:6px;font-size:11.5px;color:var(--gold-soft);opacity:.85;line-height:1.5}
+  .save-guide .sg-ios{margin-top:5px;font-size:11.5px;color:#8b867c;line-height:1.5}
+  .save-guide .hint{margin-top:6px}
   .save-guide.is-hot{
     background:rgba(212,175,55,.16);
     border-color:rgba(212,175,55,.85);
@@ -262,31 +244,14 @@
         <button type="button" class="btn btn-gold btn-save-all" id="saveVcf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
           <span class="bs-txt">
-            <span class="bs-main">연락처 + 명함 이미지 한번에 저장</span>
-            <span class="bs-sub">연락처 파일(.vcf)과 명함 사진이 함께 저장됩니다</span>
+            <span class="bs-main">연락처 저장</span>
+            <span class="bs-sub">명함 이미지도 함께 저장됩니다</span>
           </span>
         </button>
         <div class="save-guide" id="saveGuide">
-          <p class="sg-lead">📥 연락처(.vcf)와 명함 이미지가 함께 저장됩니다</p>
           <p class="sg-body">다운로드함에서 <span class="sg-file">김진수_롯데케미칼.vcf</span>를 눌러 <b>'연락처'</b> 앱으로 여세요.</p>
           <p class="sg-ios">아이폰은 <b>파일</b> 앱 → 다운로드 폴더에서 같은 파일을 눌러 주세요.</p>
-          <p class="sg-photo">명함 사진은 <span class="sg-file">김진수_명함_롯데케미칼.jpg</span> 파일로도 함께 받아집니다.</p>
-        </div>
-        <p class="hint" id="vcfHint" hidden>저장이 시작되지 않으면 <a href="#" id="vcfOpen">여기를 눌러 파일 열기</a></p>
-
-        <a class="btn btn-ghost btn-mini" id="saveImg" href="card.jpg" download="김진수_명함_롯데케미칼.jpg">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-          이미지만 따로 다시 받기
-        </a>
-        <div class="btn-row">
-          <button type="button" class="btn btn-ghost" id="shareBtn" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M12 16V3"/><path d="M8 7l4-4 4 4"/></svg>
-            공유하기
-          </button>
-          <a class="btn btn-ghost" id="copyLink" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            명함 링크 복사
-          </a>
+          <p class="hint" id="vcfHint" hidden>저장이 시작되지 않으면 <a href="#" id="vcfOpen">여기를 눌러 파일 열기</a></p>
         </div>
       </div>
 
@@ -430,21 +395,7 @@
     window.location.href = url;
   });
 
-  // 명함 이미지 공유(모바일)
-  var shareBtn = document.getElementById("shareBtn");
-  var shareFile = null;
-  if (navigator.canShare && window.File){
-    fetch("card.jpg").then(function(r){ return r.blob(); }).then(function(b){
-      shareFile = new File([b], "김진수_명함_롯데케미칼.jpg", {type:"image/jpeg"});
-      if (navigator.canShare({files:[shareFile]})) shareBtn.hidden = false;
-    }).catch(function(){});
-  }
-  shareBtn.addEventListener("click", function(){
-    if (!shareFile) return;
-    navigator.share({files:[shareFile], title:"김진수 명함", text:"롯데케미칼 첨단소재사업 구매1팀 김진수"}).catch(function(){});
-  });
-
-  // 명함 링크 복사
+  // 텍스트 복사
   function copyText(text, done){
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text); done(); });
@@ -460,10 +411,6 @@
     try{ document.execCommand("copy"); }catch(e){}
     t.remove();
   }
-  document.getElementById("copyLink").addEventListener("click", function(ev){
-    ev.preventDefault();
-    copyText("https://jskimlam.github.io/business-cards/me/", function(){ toast("명함 링크를 복사했습니다"); });
-  });
   document.getElementById("copyAddr").addEventListener("click", function(){
     copyText(ADDRESS, function(){ toast("주소를 복사했습니다"); });
   });
