@@ -55,9 +55,11 @@
   }
   .lang-switch button{
     appearance:none;border:0;background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    min-height:42px;min-width:58px;
     font-family:Georgia,"Times New Roman",serif;
-    font-size:11px;letter-spacing:.14em;line-height:1;
-    color:var(--muted);padding:7px 12px;
+    font-size:14px;font-weight:700;letter-spacing:.14em;line-height:1;
+    color:var(--muted);padding:0 16px;
     transition:background .18s ease,color .18s ease;
   }
   .lang-switch button + button{border-left:1px solid rgba(212,175,55,.24)}
@@ -228,6 +230,9 @@
   #toast.on{opacity:1;transform:translate(-50%,0)}
   @media (max-width:520px){
     .card-meta{font-size:9px;letter-spacing:.08em}
+    .eyebrow .rule{width:22px}
+    .eyebrow .eyebrow-l{gap:8px}
+    .eyebrow .eyebrow-l span{font-size:10px;letter-spacing:.2em}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
