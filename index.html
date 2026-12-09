@@ -756,12 +756,15 @@ async function toJpegBlob(blob){                                                
 }
 function vcf(c){
   const e = s => String(s||'').replace(/([,;\\])/g,'\\$1');                       // vCard 특수문자 이스케이프
-  const tc = s => {                                                              // 전화번호 정리: 81(Japan)-79-236-7999 → +81-79-236-7999
+  const tc = s => {                                                              // 전화번호 정리: 81(Japan)-79-236-7999 → 81-79-236-7999
     const raw = String(s||'');
-    let t = raw.replace(/\(\s*[A-Za-z][^)]*\)/g,'')                              // (Japan) 같은 영문 괄호 제거
+    let t = raw.replace(/\([^)]*[A-Za-z][^)]*\)/g,'')                             // (Japan) 같은 영문 괄호 제거
+             .replace(/\b(?:ext|extension|내선)\.?\s*\d*/gi,'')                   // 내선번호(ext. 12) 제거
              .replace(/[A-Za-z]/g,'')                                             // 남은 영문 제거
-             .replace(/[^0-9+\-]/g,'')                                           // +, 숫자, - 만 남김
-             .replace(/\+/g,'').replace(/-{2,}/g,'-').replace(/^-+|-+$/g,'');
+             .replace(/[()]/g,' ')                                                // 괄호는 구분자로
+             .replace(/[^0-9+\s\-]/g,'')                                         // +, 숫자, 공백, - 만 남김
+             .trim().replace(/[\s\-]+/g,'-').replace(/^-+|-+$/g,'')               // 구분자 정리
+             .replace(/\+/g,'');
     return (/\+/.test(raw) && t) ? '+'+t : t;                                     // +는 맨 앞 하나만 유지
   };
   const p = t => (c.phones||[]).find(x=>x.type===t);
