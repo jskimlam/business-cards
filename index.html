@@ -459,7 +459,7 @@ let CFG = {provider:'gemini', model:'', key:''}; // AI 설정
 let CARDS = [];                                  // 화면에 보여줄 전체 명함
 let state = { q:'', tag:null, sort:'name' };     // 목록 상태
 
-const WEB_VERSION = '2026.11.13-h';                                              // 화면(웹) 버전 — 반영 확인용
+const WEB_VERSION = '2026.12.09-a';                                              // 화면(웹) 버전 — 반영 확인용
 const LS_MY = 'cards_my_v1', LS_CFG = 'cards_ai_cfg_v1', LS_PRIV = 'cards_private_v1'; // 기존 키 유지(데이터 호환)
 try { MY = JSON.parse(localStorage.getItem(LS_MY) || '[]'); } catch(e){ MY = []; }
 try { CFG = Object.assign(CFG, JSON.parse(localStorage.getItem(LS_CFG) || '{}')); } catch(e){}
@@ -712,7 +712,7 @@ function openDetail(id){
   const driveBtn = $('driveSaveBtn'); if (driveBtn) driveBtn.onclick = () => saveForDrive(c, driveFileName);
   $('vcfBtn').onclick = ()=>{
     if (NATIVE && NATIVE.saveVcard){ NATIVE.saveVcard(c.name || '명함', vcf(c)); return; }   // APK: 연락처 앱으로
-    downloadBlob(new Blob(['﻿'+vcf(c)], {type:'text/vcard;charset=utf-8'}), `${(c.name||'명함').replace(/\s+/g,'_')}_명함.vcf`);
+    downloadBlob(new Blob([vcf(c)], {type:'text/vcard;charset=utf-8'}), `${(c.name||'명함').replace(/\s+/g,'_')}_명함.vcf`);
     toastMsg('연락처 파일을 내려받았어요 — 열어서 주소록에 저장하세요');
   };
   const eBtn = $('editBtn'); if (eBtn) eBtn.onclick = ()=>openAddForm({card:c});
@@ -756,20 +756,28 @@ async function toJpegBlob(blob){                                                
 }
 function vcf(c){
   const e = s => String(s||'').replace(/([,;\\])/g,'\\$1');                       // vCard 특수문자 이스케이프
+  const tc = s => {                                                              // 전화번호 정리: 81(Japan)-79-236-7999 → +81-79-236-7999
+    const raw = String(s||'');
+    let t = raw.replace(/\(\s*[A-Za-z][^)]*\)/g,'')                              // (Japan) 같은 영문 괄호 제거
+             .replace(/[A-Za-z]/g,'')                                             // 남은 영문 제거
+             .replace(/[^0-9+\-]/g,'')                                           // +, 숫자, - 만 남김
+             .replace(/\+/g,'').replace(/-{2,}/g,'-').replace(/^-+|-+$/g,'');
+    return (/\+/.test(raw) && t) ? '+'+t : t;                                     // +는 맨 앞 하나만 유지
+  };
   const p = t => (c.phones||[]).find(x=>x.type===t);
   const mobile = p('mobile'), tel = p('tel');
   return [
     'BEGIN:VCARD','VERSION:3.0', `N:${e(c.name)};;;;`, `FN:${e(c.name)}`,
     c.company ? `ORG:${e(c.company)}${c.companySub?';'+e(c.companySub):''}` : '',
     c.title ? `TITLE:${e(c.title)}` : '',
-    mobile ? `TEL;TYPE=CELL,VOICE:${mobile.number}` : '',
-    tel ? `TEL;TYPE=WORK,VOICE:${tel.number}` : '',
-    c.fax ? `TEL;TYPE=WORK,FAX:${c.fax}` : '',
+    mobile && tc(mobile.number) ? `TEL;TYPE=CELL,VOICE:${tc(mobile.number)}` : '',
+    tel && tc(tel.number) ? `TEL;TYPE=WORK,VOICE:${tc(tel.number)}` : '',
+    c.fax && tc(c.fax) ? `TEL;TYPE=WORK,FAX:${tc(c.fax)}` : '',
     c.email ? `EMAIL;TYPE=WORK:${c.email}` : '',
     c.website ? `URL:${c.website}` : '',
     c.address ? `ADR;TYPE=WORK:;;${e(c.address)}${c.addressDetail?' '+e(c.addressDetail):''};;;;` : '',
     'END:VCARD'
-  ].filter(Boolean).join('\r\n');
+  ].filter(Boolean).join('\r\n') + '\r\n';                                     // 끝 줄바꿈 필수(일부 안드로이드 vCard 파서)
 }
 
 /* =========================================================

@@ -484,6 +484,13 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** vCard 본문 보정: BOM 없이, END:VCARD 뒤 줄바꿈 보장(일부 안드로이드 파서) */
+        private static String ensureVcardEnding(String text) {
+            if (text == null) return "";
+            if (text.startsWith("\uFEFF")) text = text.substring(1);   // 방어: 앞에 붙은 BOM 제거
+            return text.endsWith("\n") ? text : text + "\r\n";
+        }
+
         /** vCard 저장 후 연락처 앱으로 열기 (기존 기능 유지) */
         @JavascriptInterface
         public void saveVcard(String name, String vcardText) {
@@ -492,7 +499,7 @@ public class MainActivity extends Activity {
                 try {
                     String filename = (name == null || name.isEmpty() ? "명함" : name) + ".vcf";
                     Uri vcfUri = writeDownload(filename, "text/x-vcard",
-                            ("﻿" + vcardText).getBytes(StandardCharsets.UTF_8));
+                            ensureVcardEnding(vcardText).getBytes(StandardCharsets.UTF_8));
                     if (vcfUri != null) {
                         Intent intent = new Intent(Intent.ACTION_VIEW);
                         intent.setDataAndType(vcfUri, "text/x-vcard");
