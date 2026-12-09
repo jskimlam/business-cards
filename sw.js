@@ -1,5 +1,5 @@
 /* THE EXECUTIVE VAULT service worker — network-first for HTML, cache-first for static assets */
-const CACHE = 'cards-cache-v17';
+const CACHE = 'cards-cache-v18';
 const ASSETS = [
   './',
   './index.html',
